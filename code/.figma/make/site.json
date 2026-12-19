@@ -1,0 +1,10 @@
+{
+  "description": "Choose a French pastry, catch it in a playful eight-drop game, and create a personal photo card to save or share before exploring pickup options.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

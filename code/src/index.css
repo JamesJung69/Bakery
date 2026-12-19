@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css');
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #F8F4EB;
+  --color-ink: #103C32;
+  --color-gold: #C5A572;
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-serifkr: 'Noto Serif KR', serif;
+}
+
+@keyframes paper-band { from { scale: .16 1; } to { scale: 1 1; } }
+@keyframes unwrap-left { to { transform: translateX(-102%); } }
+@keyframes unwrap-right { to { transform: translateX(102%); } }
+@keyframes stick-to-tray {
+  0%, 22% { transform: translate(0, 0) scale(1); opacity: 1; }
+  98% { opacity: 1; }
+  100% { transform: translate(var(--stick-x), var(--stick-y)) scale(var(--stick-scale)); opacity: 0; }
+}
+@keyframes tray-stick { from { opacity: 0; } to { opacity: 1; } }
+@keyframes stick-score {
+  0%, 58% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-12px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes stick-score { from { opacity: 1; } to { opacity: 0; } }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body { background: #F8F4EB; color: #103C32; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
